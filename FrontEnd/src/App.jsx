@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { warmupServer } from './services/serverWarmup';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
@@ -17,6 +18,10 @@ import { RegisterPage } from './pages/RegisterPage';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 export function App() {
+  useEffect(() => {
+    warmupServer();
+  }, []);
+
   return (
     <ThemeProvider>
       <ToastProvider>

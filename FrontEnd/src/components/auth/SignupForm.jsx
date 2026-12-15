@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { User, Mail, Lock, Eye, EyeOff, ArrowRight, Loader2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -11,6 +11,16 @@ export const SignupForm = ({ onSwitchToLogin, onSuccess }) => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [slowServer, setSlowServer] = useState(false);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlowServer(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlowServer(true), 2000);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const { register } = useAuth();
   const { success, error: toastError } = useToast();
@@ -180,7 +190,7 @@ export const SignupForm = ({ onSwitchToLogin, onSuccess }) => {
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Creating account...</span>
+              <span>{slowServer ? 'Waking up server...' : 'Creating account...'}</span>
             </>
           ) : (
             <>
@@ -189,6 +199,19 @@ export const SignupForm = ({ onSwitchToLogin, onSuccess }) => {
             </>
           )}
         </button>
+
+        {loading && slowServer && (
+          <div
+            className={`p-2.5 rounded-[3px] border text-[11px] flex items-center gap-2 ${
+              isDark
+                ? 'bg-purple-950/40 border-purple-500/30 text-purple-200'
+                : 'bg-purple-50 border-purple-200 text-purple-800'
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping shrink-0" />
+            <span>Server is waking up from sleep (up to ~30s on first load). Please wait...</span>
+          </div>
+        )}
       </form>
 
       {/* Social Auth Section */}

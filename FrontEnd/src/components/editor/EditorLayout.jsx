@@ -872,8 +872,7 @@ export const EditorLayout = ({
   const handleNewNote = async () => {
     let createdNote = null;
     const isDrawing = activeNav === 'drawing';
-    const formatExt = defaultFormat === 'markdown' ? '.md' : defaultFormat === 'plaintext' ? '.txt' : '';
-    const initialTitle = isDrawing ? 'Untitled Sketch' : (formatExt ? `Untitled Note${formatExt}` : 'Untitled Note');
+    const initialTitle = isDrawing ? 'Untitled Sketch' : 'Untitled Note';
     const initialContent = '';
     const initialTags = isDrawing ? ['sketch'] : (selectedTag ? [selectedTag] : []);
     const initialDrawings = isDrawing ? [{
@@ -1076,28 +1075,8 @@ export const EditorLayout = ({
 
     if (activeNote) {
       const currentTitle = activeNote.title || 'Untitled Note';
-      let nextTitle = currentTitle;
-
-      if (newMode === 'Markdown') {
-        if (currentTitle.endsWith('.txt')) {
-          nextTitle = currentTitle.replace(/\.txt$/, '.md');
-        } else if (!currentTitle.endsWith('.md')) {
-          nextTitle = `${currentTitle}.md`;
-        }
-      } else if (newMode === 'Plain Text') {
-        if (currentTitle.endsWith('.md')) {
-          nextTitle = currentTitle.replace(/\.md$/, '.txt');
-        } else if (!currentTitle.endsWith('.txt')) {
-          nextTitle = `${currentTitle}.txt`;
-        }
-      } else if (newMode === 'Rich Text') {
-        if (currentTitle.endsWith('.md') || currentTitle.endsWith('.txt')) {
-          nextTitle = currentTitle.replace(/\.(md|txt)$/, '');
-        }
-      }
-
-      if (nextTitle !== currentTitle) {
-        handleUpdateNote({ title: nextTitle });
+      if (newMode === 'Rich Text' && (currentTitle.endsWith('.md') || currentTitle.endsWith('.txt'))) {
+        handleUpdateNote({ title: currentTitle.replace(/\.(md|txt)$/, '') });
       }
     }
 

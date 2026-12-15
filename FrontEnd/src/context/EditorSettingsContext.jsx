@@ -4,7 +4,7 @@ import { settingsService } from '../services/settingsService';
 const EditorSettingsContext = createContext(null);
 
 const DEFAULT_SETTINGS = {
-  defaultFormat: 'markdown', // 'markdown' | 'richtext' | 'plaintext'
+  defaultFormat: 'richtext', // 'markdown' | 'richtext' | 'plaintext'
   fontSize: 14,             // 12 to 22
   lineNumbers: false,       // boolean
   spellCheck: true,         // boolean

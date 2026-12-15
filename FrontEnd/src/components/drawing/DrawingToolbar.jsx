@@ -153,12 +153,12 @@ export const DrawingToolbar = ({
 
   return (
     <div
-      className={`px-3 py-2 border-b flex items-center justify-between gap-2 select-none text-xs transition-colors duration-150 relative z-30 overflow-visible ${
+      className={`px-3 py-2 border-b flex flex-wrap items-center justify-between gap-2 select-none text-xs transition-colors duration-150 relative z-30 overflow-visible w-full max-w-full ${
         isDark ? 'bg-[#151520] border-[#222232]' : 'bg-[#FAFAFD] border-[#EAE6F4]'
       }`}
     >
       {/* LEFT: Drawing Tools (Pen, Highlighter, Eraser, Shapes) */}
-      <div className="flex items-center gap-1 overflow-visible py-0.5">
+      <div className="flex flex-wrap items-center gap-1 overflow-visible py-0.5 min-w-0">
         {/* 1. Pen Tool */}
         <button
           type="button"
@@ -535,7 +535,7 @@ export const DrawingToolbar = ({
       </div>
 
       {/* RIGHT: History, Zoom, Clear, Export, Save Action */}
-      <div className="flex items-center gap-1 shrink-0">
+      <div className="flex flex-wrap items-center gap-1 min-w-0">
         {/* Undo */}
         <button
           type="button"

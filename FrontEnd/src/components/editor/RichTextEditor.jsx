@@ -24,7 +24,8 @@ import {
   Sparkles,
   Layers,
   ChevronRight,
-  Maximize2
+  Maximize2,
+  X
 } from 'lucide-react';
 import { useEditorSettings } from '../../context/EditorSettingsContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -1077,7 +1078,22 @@ export const RichTextEditor = ({
                 <span>Split Mode: Text + Handwriting Canvas</span>
               </span>
             </div>
-            {renderViewSwitcher()}
+            <div className="flex items-center gap-2">
+              {renderViewSwitcher()}
+              <button
+                type="button"
+                onClick={() => setNoteView('type')}
+                title="Close split view and return to editor"
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                  isDark
+                    ? 'bg-[#1a1a26] border-[#29293e] text-gray-300 hover:text-white hover:border-purple-500/40 hover:bg-[#222234]'
+                    : 'bg-white border-[#E2DEEE] text-[#4B5563] hover:text-[#181326] hover:bg-[#F3F0FA]'
+                }`}
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Exit Split</span>
+              </button>
+            </div>
           </div>
 
           <div className="flex-1 flex flex-col md:flex-row h-[calc(100%-36px)] overflow-hidden">

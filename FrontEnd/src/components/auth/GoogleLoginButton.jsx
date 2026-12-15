@@ -84,7 +84,7 @@ export const GoogleLoginButton = ({ isDark = true, onSuccess }) => {
     }
   };
 
-  // Lazy-initialize and render Google button ONLY when Google Login is enabled
+  // Lazy-initialize and render Google button ONLY once when Google Login is enabled
   useEffect(() => {
     if (!googleLoginAvailable || !gisLoaded || !clientId || !containerRef.current) return;
 
@@ -93,7 +93,8 @@ export const GoogleLoginButton = ({ isDark = true, onSuccess }) => {
         client_id: clientId,
         callback: handleCredentialResponse,
         auto_select: false,
-        cancel_on_tap_outside: true
+        cancel_on_tap_outside: true,
+        use_fedcm_for_prompt: false
       });
 
       containerRef.current.innerHTML = '';
@@ -109,18 +110,12 @@ export const GoogleLoginButton = ({ isDark = true, onSuccess }) => {
     } catch (err) {
       console.warn('Google Identity Services render notice:', err);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [googleLoginAvailable, gisLoaded, clientId, isDark]);
 
-  const handleButtonClick = async () => {
-    // Re-check live availability if needed, without initiating Google OAuth when disabled
+  const handleButtonClick = () => {
+    // Synchronous check so browser popup gesture is never broken by await
     if (!googleLoginAvailable || isLoginFlagDisabledInEnv() || !clientId) {
-      setShowUnavailableModal(true);
-      return;
-    }
-
-    const flags = await getIntegrationFlags(true);
-    if (!flags.googleLoginEnabled) {
-      setGoogleLoginAvailable(false);
       setShowUnavailableModal(true);
       return;
     }
@@ -131,19 +126,14 @@ export const GoogleLoginButton = ({ isDark = true, onSuccess }) => {
     }
 
     try {
-      window.google.accounts.id.initialize({
-        client_id: clientId,
-        callback: handleCredentialResponse,
-        auto_select: false
-      });
-      window.google.accounts.id.prompt((notification) => {
-        if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-          const btn =
-            containerRef.current?.querySelector('div[role="button"]') ||
-            containerRef.current?.querySelector('iframe');
-          if (btn) btn.click();
-        }
-      });
+      const btn =
+        containerRef.current?.querySelector('div[role="button"]') ||
+        containerRef.current?.querySelector('iframe');
+      if (btn) {
+        btn.click();
+      } else {
+        window.google.accounts.id.prompt();
+      }
     } catch (err) {
       console.warn('Google prompt fallback notice:', err);
       setShowUnavailableModal(true);

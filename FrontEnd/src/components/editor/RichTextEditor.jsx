@@ -900,7 +900,7 @@ export const RichTextEditor = ({
                   </button>
                 </div>
 
-                {renderViewSwitcher()}
+                {markdownView === 'source' && renderViewSwitcher()}
               </div>
             </div>
           ) : (
